@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Один тоннель или два? · ММАД</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1b3245;background:#f4f6f8;font:16px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1100px,93%);margin:auto}header{background:#173651;color:white;margin-bottom:24px;padding:24px 0}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{font-size:14px;color:#cfdfec}h1{font-size:clamp(28px,4vw,36px);line-height:1.2;margin:16px 0 6px}header p{margin:0;color:#e4edf4}
+.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px;align-items:start}
+section,aside{border:1px solid #d5dee6;background:white;padding:22px;border-radius:6px;min-width:0;margin:0 0 20px}
+h2{font-size:21px;line-height:1.25;margin:0 0 14px}h3{font-size:16px;margin:18px 0 6px}.row h2{margin:0}.row{margin-bottom:14px}
+label{display:block;font-size:14px;font-weight:600;margin:11px 0 4px}input,select,button{font:inherit;padding:8px 10px;color:#173651;background:#fff;border:1px solid #97aebf;border-radius:4px;width:100%;min-width:0}
+button,summary{cursor:pointer;color:#164f7d;font-weight:600}button{width:auto;font-size:14px}button:hover,summary:hover{color:#102f47;background:#edf4fb}button:disabled{opacity:.5}
+input:invalid{border-color:#ac4c32}:focus-visible{outline:2px solid #3379b2;outline-offset:2px}
+details{border-top:1px solid #dfe5eb;margin:16px 0 0;padding-top:12px}summary{font-size:15px}
+p{margin:10px 0}.note,footer{font-size:14px;color:#526878}footer{margin:10px 0 28px}
+#restore{margin-top:18px;width:100%}#error{color:#9a3016;font-size:14px}.nums,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nums{background:#edf4fa;padding:16px;color:#315675;border-left:3px solid #386e9a;font-size:14px}.nums strong{display:block;color:#173651;font-size:clamp(21px,3vw,28px);line-height:1.3}
+#decision{font-size:17px;font-weight:600;margin:14px 0 6px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;border-bottom:1px solid #dbe3eb;padding:9px 10px}th{background:#eef2f6;font-weight:600;font-size:14px}td{white-space:nowrap}th:first-child,td:first-child{text-align:left}tr.chosen{color:#174a76;font-weight:600;background:#eff6fc}
+a{color:#185684}#paths{margin-top:10px}@media(max-width:850px){.layout{grid-template-columns:1fr;gap:0}section,aside{padding:16px;margin-bottom:14px}nav{gap:4px}td,th{font-size:13px;padding:7px}.nums{padding:10px;gap:8px}header{margin-bottom:14px;padding:17px 0}}
+
+body{background:#f2f5f8;color:#162f46}header{background:#fff;color:#152f4c;border-bottom:1px solid #d5dee6;padding:0;margin-bottom:20px}
+nav{height:55px;color:#425870;border-bottom:1px solid #e0e6ec}nav span:first-child{display:flex;align-items:center;gap:10px;font-weight:600;color:#1c4066}
+header p{color:#50677b;margin:6px 0 0}.intro{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+h1{margin:0;font-size:clamp(28px,3vw,36px);letter-spacing:-.7px}h2{font-size:20px}h3{margin:16px 0 5px}
+.years{display:flex;gap:3px;padding:4px;background:#edf2f7;border-radius:7px}.years button{padding:9px 16px;color:#46627d;background:none;border:0;font-size:16px}.years button[aria-pressed=true]{background:#1b456c;color:white}
+main,header>div{width:min(1140px,94%)}section,aside{border-radius:10px;padding:21px 24px}aside{padding:21px}.layout{grid-template-columns:301px minmax(0,1fr)}
+input,select{padding:7px 10px;border-color:#bac8d4}select{appearance:none;padding-right:30px;background:linear-gradient(45deg,transparent 50%,#234965 50%) calc(100% - 15px) center/5px 5px no-repeat,linear-gradient(135deg,#234965 50%,transparent 50%) calc(100% - 10px) center/5px 5px no-repeat}
+#restore{margin-top:4px}#error:empty{display:none}.nums{padding:0;border:0;background:white;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.option{color:#205795;background:#f1f6fc;border:1px solid #d5e2f0;padding:14px 12px;border-radius:8px;text-align:center;min-width:0}
+.option+ .option{color:#08685e;background:#edf8f5;border-color:#cce5de}.option svg{display:block;width:100%;height:130px;margin:2px auto}
+.option b{font-size:17px;font-weight:600}.option strong{color:inherit;font-weight:650;font-size:clamp(20px,2.4vw,30px);display:block;overflow-wrap:anywhere}
+.option small{font-size:14px;font-weight:400}.option .sub{display:block;margin-top:3px;color:#40576c}
+#decision{font-size:20px;margin-top:16px;font-weight:650}#quote{margin-top:0}#border{color:#41586c}
+details[open] summary{margin-bottom:14px}#cross td.minus{background:#e5efff;color:#163f84;font-weight:650}#cross td.plus{background:#f0f8f6;color:#0a6056}
+#cross th,#cross td{padding:8px;font-size:14px}#how{background:#f1f6fb;padding:14px}table{font-size:16px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}section,aside{padding:17px}nav span:last-child{display:none}.intro{align-items:flex-start;flex-direction:column;gap:12px;padding:15px 0}.years{width:100%}.years button{flex:1}.option svg{height:auto}.option{padding:12px 3px}.nums{gap:7px}.option b,.option small{font-size:14px}.option strong{font-size:20px}.option .sub{font-size:13px}.layout aside{order:2}.layout #results{display:contents}#results[hidden]{display:none}#results section:first-child{order:1}#results section:last-child{order:3}td,th{padding:7px;font-size:14px}#decision{font-size:18px}}
+@media(max-width:480px){.option strong small{display:block}nav{font-size:13px}header p{font-size:14px}.option b{display:block;min-height:42px}.option .sub{padding:0 6px}}
+</style></head>
+<body>
+<header><div><nav><span><svg width="28" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="1" width="24" height="25" rx="7" fill="#1c456f"/><rect x="8" y="6" width="16" height="10" fill="white" rx="2"/><path d="M16 5v12M11 25l-4 6m14-6 4 6M10 29h12" stroke="#1c456f" stroke-width="2"/><circle cx="10" cy="21" r="1.7" fill="white"/><circle cx="22" cy="21" r="1.7" fill="white"/></svg>Математические методы анализа данных</span><span>Московский Политех · 241-327</span></nav>
+<div class="intro"><div><h1>Один тоннель или два?</h1><p>Стоимость участка метро и сроки проходки по двум схемам</p></div>
+<div class="years" role="group" aria-label="Год прогноза"><button id="y2028" aria-pressed="false">2028</button><button id="y2029" aria-pressed="false">2029</button><button id="y2030" aria-pressed="true">2030</button></div></div></div></header>
+<main><div class="layout"><aside>
+<h2>Параметры перегона</h2>
+<form id="inputs" autocomplete="off">
+<select id="year" hidden aria-label="Год"><option>2028</option><option>2029</option><option selected>2030</option></select>
+<label for="L">Длина линии, км</label><input id="L" inputmode="decimal" value="2,25">
+<label for="c">А. Два тоннеля, млн ₽/км линии</label><input id="c" value="7028" inputmode="decimal">
+<label for="q">Б. Общий тоннель, млн ₽/км линии</label><input id="q" value="6253" inputmode="decimal">
+<p class="note">Обе оценки даны за километр линии. За базовую дату условно принят конец 2015 года. <a href="https://russgps.ru/plan/21/skolko-stoit-stancija-metro">Источник цен</a></p>
+<h3>Скорость проходки, м/мес.</h3>
+<div class="fields"><div><label for="va">Малый щит</label><input id="va" value="300" inputmode="decimal"></div><div><label for="vb">Большой щит</label><input id="vb" value="450" inputmode="decimal"></div></div>
+<label for="n">Число малых щитов</label><select id="n"><option value="2">Два параллельно</option><option value="1">Один последовательно</option></select>
+<p class="note">Диаметры щитов постоянны — 6 и 10 м. Для общего тоннеля используется один большой щит.</p>
+<p id="error" role="alert"></p>
+<button type="button" id="restore">Вернуть исходные значения</button></form></aside>
+<div id="results">
+<section aria-live="polite">
+<h2 id="heading"></h2>
+<div class="nums">
+<div class="option"><b>А. Два тоннеля</b><svg viewBox="0 0 280 137" aria-hidden="true"><path d="M6 103.5H274M38 109H242" stroke="currentColor" opacity=".2" stroke-dasharray="4 4"/><g transform="translate(93,78)"><circle r="36" fill="white" stroke="currentColor" stroke-width="2"/>
+  <circle r="32.5" stroke="currentColor" stroke-width="5" stroke-dasharray="1 9" fill="none" opacity=".55"/>
+  <circle r="30" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="1.3"/></g><g transform="translate(187,78)"><circle r="36" fill="white" stroke="currentColor" stroke-width="2"/>
+  <circle r="32.5" stroke="currentColor" stroke-width="5" stroke-dasharray="1 9" fill="none" opacity=".55"/>
+  <circle r="30" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="1.3"/></g><g transform="translate(93,80)" stroke="#173958" stroke-width="1.5">
+  <path d="M-15 17l-2 6m32-6 2 6M-19 23h6m26 0h6M-12 17v4h24v-4" stroke-width="2"/>
+  <rect x="-18" y="-25" width="36" height="43" rx="8" fill="#fff"/>
+  <rect x="-14" y="-17" width="28" height="16" rx="3" fill="#274561"/>
+  <path d="M0 -17V-1" stroke="white"/><path d="M-16 5H16" stroke="currentColor" stroke-width="6"/>
+  <circle cx="-11" cy="10" r="2" fill="#ffdb7b"/><circle cx="11" cy="10" r="2" fill="#ffdb7b"/>
+  <path d="M-6 -21H6" stroke-width="2" stroke="currentColor"/></g><g transform="translate(187,80)" stroke="#173958" stroke-width="1.5">
+  <path d="M-15 17l-2 6m32-6 2 6M-19 23h6m26 0h6M-12 17v4h24v-4" stroke-width="2"/>
+  <rect x="-18" y="-25" width="36" height="43" rx="8" fill="#fff"/>
+  <rect x="-14" y="-17" width="28" height="16" rx="3" fill="#274561"/>
+  <path d="M0 -17V-1" stroke="white"/><path d="M-16 5H16" stroke="currentColor" stroke-width="6"/>
+  <circle cx="-11" cy="10" r="2" fill="#ffdb7b"/><circle cx="11" cy="10" r="2" fill="#ffdb7b"/>
+  <path d="M-6 -21H6" stroke-width="2" stroke="currentColor"/></g><path d="M70 104H116M164 104H210" stroke="currentColor" stroke-width="2" /></svg><strong><span id="pair"></span> <small>млн ₽</small></strong><span class="sub" id="ta"></span></div>
+<div class="option"><b>Б. Общий тоннель</b><svg viewBox="0 0 280 137" aria-hidden="true"><path d="M6 103.5H274M38 109H242" stroke="currentColor" opacity=".2" stroke-dasharray="4 4"/><g transform="translate(140,67)"><circle r="60" fill="white" stroke="currentColor" stroke-width="2"/>
+  <circle r="56.5" stroke="currentColor" stroke-width="5" stroke-dasharray="1 9" fill="none" opacity=".55"/>
+  <circle r="54" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="1.3"/></g><g transform="translate(116,80)" stroke="#173958" stroke-width="1.5">
+  <path d="M-15 17l-2 6m32-6 2 6M-19 23h6m26 0h6M-12 17v4h24v-4" stroke-width="2"/>
+  <rect x="-18" y="-25" width="36" height="43" rx="8" fill="#fff"/>
+  <rect x="-14" y="-17" width="28" height="16" rx="3" fill="#274561"/>
+  <path d="M0 -17V-1" stroke="white"/><path d="M-16 5H16" stroke="currentColor" stroke-width="6"/>
+  <circle cx="-11" cy="10" r="2" fill="#ffdb7b"/><circle cx="11" cy="10" r="2" fill="#ffdb7b"/>
+  <path d="M-6 -21H6" stroke-width="2" stroke="currentColor"/></g><g transform="translate(164,80)" stroke="#173958" stroke-width="1.5">
+  <path d="M-15 17l-2 6m32-6 2 6M-19 23h6m26 0h6M-12 17v4h24v-4" stroke-width="2"/>
+  <rect x="-18" y="-25" width="36" height="43" rx="8" fill="#fff"/>
+  <rect x="-14" y="-17" width="28" height="16" rx="3" fill="#274561"/>
+  <path d="M0 -17V-1" stroke="white"/><path d="M-16 5H16" stroke="currentColor" stroke-width="6"/>
+  <circle cx="-11" cy="10" r="2" fill="#ffdb7b"/><circle cx="11" cy="10" r="2" fill="#ffdb7b"/>
+  <path d="M-6 -21H6" stroke-width="2" stroke="currentColor"/></g><path d="M70 104H116M164 104H210" stroke="currentColor" stroke-width="2" opacity="0"/><path d="M97 104H183" stroke="currentColor" stroke-width="2"/></svg><strong><span id="single"></span> <small>млн ₽</small></strong><span class="sub" id="tb"></span></div>
+</div><p id="decision"></p><p id="quote" class="note"></p>
+<details><summary>Срок и объём проходки</summary><div id="engineering"></div>
+<p class="note" id="duration"></p></details><details><summary>Как получен прогноз?</summary><div id="how"></div></details>
+</section>
+<section>
+<div class="row"><h2>Прогноз стоимости, млн ₽</h2><button id="csv">Скачать CSV</button></div>
+<div id="forecast"></div><p class="note">Прогноз имитационной модели для участка линии. Суммы округлены после вычитания. При положительной разнице дешевле Б.</p>
+<details><summary>Прогноз по среднему приросту</summary><div id="math"></div></details>
+<details><summary id="scenarios"></summary><div id="paths"></div><p class="note">В одной строке для обеих схем использованы одинаковые исторические индексы.</p></details>
+</section></div></div>
+<div id="analysis"><section><h2>Когда меняется выбор?</h2>
+<p id="border"></p><div id="stats"></div><p class="note">Для каждого срока сопоставлены все периоды А со всеми периодами Б. Это проверка чувствительности к разному росту затрат. Частота сочетаний не показывает вероятность.</p>
+<details><summary id="crosshead"></summary><p class="note">Разница А − Б, млн ₽. В строках указан первый год периода А, в столбцах — первый год периода Б. При отрицательном значении дешевле А.</p><div id="cross"></div></details></section>
+<section><h2>Сравнение моделей на девяти прогнозах</h2>
+<p>Для каждой проверки использованы только индексы, известные на исходную дату. Чем меньше средняя абсолютная ошибка (MAE), тем точнее прогноз. Единица измерения — пункт накопленного индекса цен.</p>
+<div id="scores"></div><p id="resultText"></p>
+<details><summary>Все проверки по годам</summary><p class="note">За 100 принят уровень цен на конец исходного года. Ошибка равна прогнозу за вычетом факта.</p><div id="checks"></div></details>
+<details><summary>Формулы и исходные данные</summary>
+<p>Годовые индексы цен на строительную продукцию по России. Декабрь к декабрю предыдущего года, %.</p><div id="history"></div>
+<p>В опубликованном обзоре доклада В. Маслака от 13 октября 2015 года сопоставлены две оценки километра линии мелкого заложения. В обзоре нет детальных смет и точной даты цен. Каждую оценку умножаем на длину и индексы за 2016–2025 годы. Индекс 2015 года включён только в историю для моделей.</p>
+<p>Математическая модель применяет средний прирост за 2015–2025 годы к каждой базе. Имитационная модель повторяет все последовательные периоды нужной длины и усредняет конечные стоимости двух вариантов по отдельности. Общероссийские индексы приближённо отражают рост стоимости метро.</p>
+<p>Объём одной выработки равен π × диаметр² × длина в метрах / 4. Срок проходки равен суммарной длине выработок в метрах, делённой на скорость и число одновременно работающих щитов.</p>
+<p><a href="https://russgps.ru/plan/21/skolko-stoit-stancija-metro">Оценки обеих схем</a> · <a href="https://base.garant.ru/411663189/">Минстрой, пример длины</a> · <a href="https://rosstat.gov.ru/statistics/price">Росстат</a> · <a href="https://roschart.ru/blog/indeksy-cen-v-stroitelstve-po-godam">Ряд индексов</a> · <a href="https://mperspektiva.ru/upload/iblock/846/84658431a645e03ddb8da26b237d2495.pdf#page=4">Диаметры и скорость</a> · <a href="https://rosacademtrans.ru/bkl/">Темпы проходки</a></p>
+</details></section>
+</div><footer>Московский Политех · Тема 14.2 · 2026</footer></main>
+<script>
+"use strict";
+// I: РФ, декабрь к декабрю, Росстат [9–11]. 
+const series=[104.1,106.6,104.9,106.5,105.03,102.9,111.3,108.1,107.22,107.7,106.5];
+const mean=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
+const sumsq=xs=>mean(xs.map(x=>x*x));
+const index=(start,h)=>series.slice(start,start+h).reduce((a,b)=>a*b/100,100);
+function estimate(n,h){
+ const g=mean(series.slice(0,n).map(x=>x-100));
+ const blocks=Array.from({length:n-h+1},(_,i)=>index(i,h));
+ return {n,h,base:2014+n,year:2014+n+h,g,blocks,m:100*(1+g/100)**h,s:mean(blocks)};
+}
+const tests=[];
+for(let n=5;n<=8;n++)for(let h=3;h<=5&&n+h<=11;h++){
+ const r=estimate(n,h),fact=index(n,h);
+ tests.push({...r,fact,em:r.m-fact,es:r.s-fact});
+}
+const scores=['em','es'].map(k=>{
+ const e=tests.map(t=>t[k]),abs=e.map(Math.abs);
+ return {mae:mean(abs),rmse:Math.sqrt(sumsq(e)),bias:mean(e),sum:mean(abs)*9,ss:sumsq(e)*9,by:[3,4,5].map(h=>mean(tests.filter(t=>t.h===h).map(t=>Math.abs(t[k]))))};
+});
+const win=scores[1].mae<scores[0].mae?'s':'m';
+// Оценки км линии, а не только проходки. Доклад 13.10.2015 [18].
+// Для индексации условно относим обе оценки к концу 2015 года.
+const defaults={L:2.25,c:7028,q:6253,va:300,vb:450,n:2};
+function project(input={}){
+ const x={...defaults,...input}, {L,c,q,va,vb,n}=x;
+ if(![L,c,q,va,vb].every(v=>Number.isFinite(v)&&v>0)||![1,2].includes(n))throw Error('Проверьте параметры расчёта');
+ const va3=2*Math.PI*6**2*1000*L/4,vb3=Math.PI*10**2*1000*L/4;
+ const ta=2000*L/(n*va),tb=1000*L/vb;
+ const factor=index(1,10)/100;
+ const a0=c*L,b0=q*L,a25=a0*factor,b25=b0*factor;
+ const forecast=[3,4,5].map(h=>{
+  const t=estimate(11,h),blocks=t.blocks.map(z=>z*a25/100),other=t.blocks.map(z=>z*b25/100);
+  const a=t[win]*a25/100,b=t[win]*b25/100;
+  const diffs=blocks.map((z,i)=>z-other[i]);
+  // Разные последовательности — проверка чувствительности, не вероятности.
+  const stress=blocks.flatMap(z=>other.map(w=>z-w));
+  return {...t,blocks,other,diffs,ma:t.m*a25/100,mb:t.m*b25/100,sa:t.s*a25/100,sb:t.s*b25/100,
+   a,b,d:a-b,pct:100*(a-b)/a,lo:Math.min(...diffs),hi:Math.max(...diffs),
+   low:Math.min(...stress),high:Math.max(...stress),total:stress.length,
+   wins:stress.filter(x=>x>1e-8).length,loss:stress.filter(x=>x< -1e-8).length};
+ });
+ return {x,va3,vb3,ta,tb,factor,a0,b0,a25,b25,forecast};
+}
+if(typeof module!=='undefined'){
+ module.exports={project,tests,scores,series,win};
+ if(require.main===module)console.log(JSON.stringify({series,tests,scores,win,...project()}));
+}
+
+</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const fmt=(x,n=2)=>x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n});
+const put=(id,t)=>{el(id).textContent=t};
+function table(id,head,rows,selected=-1){
+ el(id).innerHTML='<div class="scroll"><table><thead><tr>'+head.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr'+(i===selected?' class="chosen"':'')+'>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+table('scores',['Модель','MAE','RMSE','MAE за 3 года','За 4 года','За 5 лет'],scores.map((s,i)=>[i?'Имитационная':'Математическая',...[s.mae,s.rmse,...s.by].map(x=>fmt(x,3))]),win==='s'?1:0);
+table('checks',['Годы','Факт','Математическая','Имитационная','Ошибка мат.','Ошибка имит.'],tests.map(t=>[t.base+' → '+t.year,...[t.fact,t.m,t.s,t.em,t.es].map(x=>fmt(x,3))]));
+table('history',series.map((_,i)=>2015+i),[series.map(x=>fmt(x))]);
+put('resultText','Имитационная модель точнее в '+tests.filter(t=>Math.abs(t.es)<Math.abs(t.em)).length+' из 9 проверок. По общей MAE она выигрывает '+fmt(scores[0].mae-scores[1].mae,3)+' пункта. На три года точнее математическая модель. Обе модели занижали рост цен во всех проверках.');
+let csvRows=[];
+function number(s){s=s.trim().replace(/\s/g,'').replace(',','.');return /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)?Number(s):NaN}
+function render(){
+ const year=Number(el('year').value);
+ try{
+  const x={};
+  for(const key of Object.keys(defaults)){
+   const raw=el(key).value;
+   const val=number(raw);
+   if(!Number.isFinite(val)||val<=0)throw Error(el(key).labels[0].textContent+' — укажите положительное число.');
+   x[key]=val;
+  }
+  const r=project(x),idx=year-2028,t=r.forecast[idx];
+  if(![r.va3,r.vb3,r.ta,r.tb,t.a,t.b,t.d,t.pct,x.c/x.q].every(Number.isFinite))throw Error('Проверьте размер введённых значений.');
+  put('error','');el('results').hidden=false;
+  put('heading','Прогноз на '+year+' год · '+fmt(x.L)+' км');
+  el('analysis').hidden=false;
+  put('ta','Ø 6 м · '+fmt(r.ta,2)+' мес. проходки');put('tb','Ø 10 м · '+fmt(r.tb,2)+' мес. проходки');
+  put('how','Обе цены за километр умножаем на длину '+fmt(x.L)+' км и на коэффициент роста за 2016–2025 годы ('+fmt(r.factor,6)+'). Получаем '+fmt(r.a25)+' и '+fmt(r.b25)+' млн ₽. Далее применяем к каждой сумме все исторические периоды длиной '+t.h+' г. и усредняем '+t.blocks.length+' результатов. Ниже можно посмотреть каждый расчёт.');
+  for(let y=2028;y<=2030;y++)el('y'+y).setAttribute('aria-pressed',String(year===y));
+  put('pair',fmt(t.a));put('single',fmt(t.b));
+  put('decision',Math.abs(t.d)<1e-8?'Обе схемы стоят одинаково.':(t.d>0?'Вариант Б':'Вариант А')+' дешевле на '+fmt(Math.abs(t.d))+' млн ₽.');
+  put('quote','Разница (А − Б) относительно А составляет '+fmt(t.pct)+' %. При общей индексации эта доля определяется соотношением исходных цен.');
+  table('engineering',['Вариант','Срок, мес.','Объём, м³'],[['Два однопутных',fmt(r.ta),fmt(r.va3,0)],['Один двухпутный',fmt(r.tb),fmt(r.vb3,0)],['Общий минус пара',fmt(r.tb-r.ta),fmt(r.vb3-r.va3,0)]]);
+  const diff=r.ta-r.tb;
+  put('duration',Math.abs(diff)<1e-8?'При этих скоростях сроки проходки совпадают.':(diff>0?'Общий тоннель':'Пару тоннелей')+' можно пройти на '+fmt(Math.abs(diff))+' мес. быстрее. Срок рассчитан без простоев.');
+  const header=['Год','А. Два тоннеля','Б. Общий','А − Б'];
+  table('forecast',header,r.forecast.map(z=>[z.year,fmt(z.a),fmt(z.b),fmt(z.d)]),idx);
+  table('math',header,r.forecast.map(z=>[z.year,fmt(z.ma),fmt(z.mb),fmt(z.ma-z.mb)]),idx);
+  put('scenarios','Периоды для прогноза на '+year+' год ('+t.blocks.length+')');
+  table('paths',['Период','А','Б','А − Б'],t.blocks.map((v,i)=>[(2015+i)+'–'+(2014+i+t.h),fmt(v),fmt(t.other[i]),fmt(t.diffs[i])]));
+  put('border','Граница равенства затрат — отношение множителей роста Б и А, равное '+fmt(x.c/x.q,5)+'. Если отношение выше, дешевле А. Если ниже, дешевле Б.');
+  table('stats',['Год','Сочетаний','Дешевле А','Дешевле Б','Равны','Мин. А − Б, млн ₽'],r.forecast.map(z=>[z.year,z.total,z.loss,z.wins,z.total-z.loss-z.wins,fmt(z.low)]),idx);
+  put('crosshead','Все сочетания на '+year+' год');
+  table('cross',['А / Б',...t.other.map((_,j)=>2015+j)],t.blocks.map((v,i)=>[2015+i,...t.other.map(w=>fmt(Math.abs(v-w)<1e-8?0:v-w))]));
+  for(let y=0;y<t.blocks.length;y++)for(let k=0;k<t.other.length;k++){
+   let amount=t.blocks[y]-t.other[k];
+   el('cross').querySelectorAll('tbody tr')[y].cells[k+1].className=amount < -1e-8?'minus':amount>1e-8?'plus':'';
+  }
+  csvRows=[['Год','Длина, км','А, млн руб./км','Б, млн руб./км','Малый щит, м/мес.','Большой щит, м/мес.','Число малых щитов','Срок А, мес.','Срок Б, мес.','М для А, млн руб.','М для Б, млн руб.','И для А, млн руб.','И для Б, млн руб.','Разница, млн руб.','Дешевле А','Дешевле Б','Сочетаний'],...r.forecast.map(z=>[z.year,...[x.L,x.c,x.q,x.va,x.vb,x.n,r.ta,r.tb,z.ma,z.mb,z.sa,z.sb,z.d].map(v=>v.toFixed(5).replace('.',',')),z.loss,z.wins,z.total])];
+ }catch(err){put('error',err.message);el('analysis').hidden=true;el('results').hidden=true;csvRows=[]}
+}
+for(let y=2028;y<=2030;y++)el('y'+y).onclick=()=>{el('year').value=String(y);render()};
+el('inputs').addEventListener('input',render);
+el('inputs').addEventListener('submit',e=>e.preventDefault());
+el('restore').onclick=()=>{el('inputs').reset();render()};
+el('csv').onclick=()=>{
+ if(!csvRows.length)return;
+ const url=URL.createObjectURL(new Blob(['\ufeff'+csvRows.map(r=>r.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='Расчёт перегона.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+render();
+</script></body></html>
+
